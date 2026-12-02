@@ -1,0 +1,36 @@
+
+These ecological models help us understand how biomass flows through aquatic ecosystems. Here, we progressed from simpler systems to more complex ones involving interactions between multiple species.
+
+1. Aquatic Systems and Solar Light
+
+In the first part, we studied the interaction between the aquatic system and solar energy, which ultimately limits the base of the food chain. We explored three main theories:
+
+• Lambert–Beer Law: This theory assumes that water and suspended solid particles absorb a constant fraction of the solar energy penetrating the water column. Through this law, we define the euphotic zone (z_eu), which is the upper layer where there is still enough light for photosynthesis to occur (specifically, where photosynthesis exceeds respiration). Phytoplankton both photosynthesize and respire; below a certain depth, light becomes too low for photosynthesis, and they only respire. (Note: In the practical, we wrote a function to calculate this exact depth, called euphotic_depth, and plotted it across different water turbidities).
+
+
+• P–I Curves (Photosynthesis–Irradiance Curves): Here, we learned how algae respond to varying light levels and how this affects primary production across three phases:
+
+	1. Light-limited: When there is insufficient light, photosynthetic production increases linearly with light availability.
+	2. Saturation: When light is abundant, production reaches a plateau (a constant maximum rate limited by the algae's enzymes).
+	3. Photoinhibition: When there is an excess of solar radiation, light damages the photosystems and photosynthetic production begins to decline.
+
+	• We applied 4 models to describe this: Monod, Evans, Steele, and Eilers–Peeters. The first two only model up to the saturation plateau (they do not account for photoinhibition), whereas Steele and Eilers–Peeters include parameters that capture the damage caused by excess light.
+
+• Sverdrup’s Critical Depth Theory: Sverdrup defined the critical depth as the mixing depth at which phytoplankton spend too much time in the dark, spending more energy on respiration than they gain through photosynthesis. Since a phytoplankton population cannot survive solely on respiration, it collapses if mixed beyond this depth. In addition to biological processes, this model incorporates physical dynamics, such as wind or tidal mixing (z_mix), which circulates phytoplankton vertically through the water column. Thus, we must compare the mixing depth (z_mix) with the critical depth (where net growth becomes negative).
+
+
+2. Single-Population Growth Models
+
+In the second phase, we studied mathematical models that simulate the population growth of a single species in isolation (considering only the species and its available resources). Here, individuals compete for space, light, and nutrients, which defines the species' carrying capacity (K) — the maximum population size that the environment can sustain given the available resources.
+
+• Exponential Growth (Malthus): Does not consider physical environmental limits (i.e., ignores (K), assuming unlimited growth.
+• Logistic Growth (Verhulst): Incorporates the physical limits of the environment (K) to support and sustain a maximum number of individuals.
+
+
+3. Multi-Species Interactions (Predator–Prey Dynamics)
+
+In the third phase, we examined population growth when interacting with another species. These models simulate abundance cycles between prey (phytoplankton) and predators (zooplankton) across three levels of complexity:
+
+• Classical Lotka–Volterra (Holling Type I): Assumes that prey grow exponentially and predators never become satiated (grazing increases linearly without limit). This generates neutral cycles, where any external disturbance permanently shifts the system into a new cycle without returning to the original state.
+• Lotka–Volterra with Carrying Capacity (K_p): Assumes prey growth is no longer exponential, but limited by nutrient availability (K_p), which dampens the oscillations into a stable equilibrium.
+• Holling Type II Functional Response (Rosenzweig–MacArthur): Adds physiological limits to the predator, such as satiation and handling/digestion time. This leads to the Paradox of Enrichment: if too many nutrients are added to the system, the prey population explodes, followed by a surge in predators. However, because satiated predators cannot eat fast enough to control the initial bloom, the system becomes unstable. Once the prey is overgrazed and crashes, predators starve and die off. This creates extreme limit cycles where populations drop dangerously close to zero, increasing the risk of local extinction.
